@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOTB- Login & Register</title>
+    <style>
+        /* မူလ Style များအားလုံးကို ပြောင်းလဲခြင်းမရှိဘဲ ဆက်လက်ထားရှိပါသည် */
+        body {
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background-color: #1a1a1a;
+            padding: 40px;
+            border-radius: 15px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .shop-header {
+            color: #00c3ff;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        h2 {
+            color: white;
+            text-align: left;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background-color: #121212;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+
+        input::placeholder {
+            color: #666;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #00c3ff;
+            border: none;
+            border-radius: 8px;
+            color: black;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: #ff007f;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .toggle-link {
+            margin-top: 25px;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .toggle-link:hover {
+            text-decoration: underline;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        #main-website, #admin-panel {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            padding-top: 100px; 
+            overflow-y: auto;
+        }
+
+        .money-display {
+            position: absolute;
+            top: 45px; 
+            right: 15px;
+            background: #1a1a1a;
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 2px solid #00c3ff;
+            font-size: 16px;
+            font-weight: bold;
+            color: #00c3ff;
+            z-index: 10;
+        }
+
+        .user-display {
+            position: absolute;
+            top: 45px; 
+            left: 15px;
+            background: #1a1a1a;
+            padding: 10px 15px;
+            border-radius: 50px;
+            border: 2px solid #ffb400;
+            font-weight: bold;
+            color: #ffb400;
+            font-size: 14px;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-logout-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff0000;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            border: none;
+            z-index: 1000;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .admin-logout-btn:hover {
+            background: #cc0000;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: #1a1a1a;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid #333;
+            z-index: 100;
+        }
+
+        .nav-item {
+            color: #666;
+            text-decoration: none;
+            font-size: 11px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            color: #00c3ff;
+        }
+
+        .page-section {
+            width: 90%;
+            max-width: 400px;
+            display: none;
+            text-align: center;
+            padding-bottom: 100px;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        .click-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 180px;
+        }
+
+        .click-circle {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, #00c3ff, #0078a0);
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 25px #00c3ff;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .click-circle:active { transform: scale(0.9); }
+
+        .floating-number {
+            position: absolute;
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 24px;
+            pointer-events: none;
+            animation: float-up 0.8s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes float-up {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-100px); }
+        }
+
+        .order-card, .admin-card {
+            background: #222;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            border-left: 4px solid #ffb400;
+            position: relative;
+        }
+
+        .status-completed { border-left-color: #00ff00 !important; }
+        
+        .approve-btn, .gen-btn, .send-key-btn {
+            background: #00ff00;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .send-key-btn {
+            background: #00c3ff;
+            color: black;
+            margin-top: 5px;
+            padding: 5px 10px;
+        }
+
+        .copy-btn {
+            background: #ffffff;
+            color: black;
+            border: none;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        .delete-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .ban-btn {
+            background: #ffa500;
+            color: black;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .unban-btn {
+            background: #00ff00;
+            color: black;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .key-badge {
+            background: #444;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #00c3ff;
+        }
+
+        #key-timer, #ban-timer {
+            font-size: 11px;
+            color: #ff007f;
+            display: block;
+            margin-top: 2px;
+        }
+
+        #ban-timer { color: #ff0000; font-weight: bold; }
+
+        .rate-box {
+            background: #333;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            color: #ffb400;
+            border: 1px dashed #666;
+        }
+
+        .key-price-list {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .key-price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 5px;
+        }
+        .key-price-item:last-child { border-bottom: none; }
+        .price-tag { color: #00ff00; font-weight: bold; }
+
+        .status-badge {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 5px;
+        }
+        .status-pending { background: #ffb400; color: black; }
+        .status-success { background: #00ff00; color: black; }
+
+        .admin-msg-box {
+            background: #1a1a1a;
+            color: #ff007f;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #ff007f;
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 20px;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
+        }
+
+        .admin-total-stats {
+            background: #1a1a1a;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #00c3ff;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 0 10px rgba(0, 195, 255, 0.2);
+        }
+
+        .ban-notice {
+            color: #ff0000;
+            background: rgba(255,0,0,0.1);
+            border: 1px solid #ff0000;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 12px;
+            display: none;
+        }
+
+        /* Table Styling for Keys */
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #1a1a1a;
+            color: white;
+            font-size: 12px;
+        }
+        .key-table th, .key-table td {
+            border: 1px solid #333;
+            padding: 8px;
+            text-align: center;
+        }
+        .key-table th {
+            background: #333;
+            color: #00c3ff;
+        }
+        .used-key { color: #666; text-decoration: line-through; }
+
+        /* Settings Style */
+        .settings-box {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid #444;
+        }
+
+        /* New Payment Button Style */
+        .payment-btns {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+        .pay-choice-btn {
+            flex: 1;
+            padding: 12px;
+            background: #121212;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .pay-choice-btn.active {
+            border-color: #00c3ff;
+            background: rgba(0, 195, 255, 0.1);
+            color: #00c3ff;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-section">
+        <div class="shop-header">
+            <span>📍</span> BOTB
+        </div>
+        <div class="login-container">
+            <div id="login-form">
+                <h2>Login ဝင်ပါ</h2>
+                <form id="l-form">
+                    <div class="input-group"><input type="text" id="login-user" placeholder="Username" required></div>
+                    <div class="input-group"><input type="password" id="login-pass" placeholder="Password" required></div>
+                    <button type="submit" class="login-btn">LOGIN</button>
+                </form>
+                <a class="toggle-link" onclick="toggleForm()">အကောက် မရှိသေးပါက နှိပ်ပါ</a>
+            </div>
+            <div id="register-form" class="hidden">
+                <h2>Create Account</h2>
+                <form id="r-form">
+                    <div class="input-group"><input type="text" id="reg-user" placeholder="Username" required></div>
+                    <div class="input-group"><input type="password" id="reg-pass" placeholder="Password" required></div>
+                    <div class="input-group"><input type="password" id="reg-confirm" placeholder="Confirm Password" required></div>
+                    <div class="input-group"><input type="number" id="reg-phone" inputmode="numeric" placeholder="Phone (09xxxxxxxxx)" required></div>
+                    <button type="submit" class="signup-btn">SIGN UP</button>
+                </form>
+                <a class="toggle-link" onclick="toggleForm()">Login သို့ ပြန်သွားပါ</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-website" class="hidden">
+        <div class="user-display">
+            <div>
+                👤 <span id="current-user-display-name">Guest</span> <span class="key-badge" id="user-level">LV 0</span>
+                <span id="key-timer"></span>
+                <span id="ban-timer"></span>
+            </div>
+        </div>
+        <div class="money-display">Points: <span id="money-count">0</span></div>
+        
+        <div id="game-page" class="page-section active">
+            <div id="ban-msg-game" class="ban-notice">⚠️ သင်၏အကောင့်သည် ယာယီ Ban ခံထားရသဖြင့် ဆော့ကစား၍မရသေးပါ။</div>
+            <div class="click-container" id="click-area">
+                <div class="click-circle" id="circle-btn">နှိပ်ပါ</div>
+            </div>
+            <p id="click-info" style="margin-top: 20px;"> 1ခါနှိပ်တိုင်း 1 Point ရပါမည်</p>
+        </div>
+
+        <div id="withdraw-page" class="page-section">
+            <h2 style="text-align: center;">ငွေထုပ်ယူရန်</h2>
+            <div id="ban-msg-withdraw" class="ban-notice" style="margin-bottom: 15px;">⚠️ သင်၏အကောင့်သည် ယာယီ Ban ခံထားရသဖြင့် ငွေထုတ်၍မရသေးပါ။</div>
+            <div class="rate-box">
+                💰 100,000 Points = 10,000 ks<br>
+                🚫 တစ်နေ့လျှင် (၂) ကြိမ်သာ ထုတ်ယူနိုင်ပါသည်။<br>
+            </div>
+            
+            <p style="text-align: left; font-size: 14px; margin-bottom: 10px; color: #aaa;">Payment Type ရွေးပါ</p>
+            <div class="payment-btns">
+                <button type="button" class="pay-choice-btn" id="btn-kpay" onclick="setPaymentMethod('Kpay')">Kpay</button>
+                <button type="button" class="pay-choice-btn" id="btn-wave" onclick="setPaymentMethod('Wave')">Wave</button>
+            </div>
+            <input type="hidden" id="pay-name" value="">
+
+            <div class="input-group"><input type="number" id="pay-number" placeholder="Payment Number"></div>
+            <div class="input-group"><input type="number" id="withdraw-amount" placeholder="ထုတ်မည့် Point ပမာဏ (အနည်းဆုံး 100,000)"></div>
+            <button class="login-btn" id="withdraw-btn">ထုတ်ယူမည်</button>
+        </div>
+
+        <div id="order-page" class="page-section">
+            <h2 style="text-align: center;">ငွေထုတ်စာရင်််း</h2>
+             <div id="order-list"></div>
+        </div>
+
+        <div id="msg-page" class="page-section">
+            <h2 style="text-align: center;">📢 Admin သတိပေးချက်</h2>
+             <div id="admin-msg-content">
+                 <p style="color: #666; margin-top: 50px;">သတိပေးချက် မရှိသေးပါ။</p>
+             </div>
+        </div>
+
+        <div id="key-page" class="page-section">
+            <h2 style="text-align: center;">level မြှင့်ရန်</h2>
+            <div class="key-price-list">
+                <div style="color: #ffb400; font-weight: bold; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 5px;">💰 Key စျေးနှုန်းများ</div>
+                <div class="key-price-item"><span>🔑 Level 1 Key (10 points/1 Click)</span><span class="price-tag">5,000 ks</span></div>
+                <div class="key-price-item"><span>🔑 Level 2 Key (30 points/1 Click)</span><span class="price-tag">10,000 ks</span></div>
+                <div class="key-price-item"><span>🔑 Level 3 Key (50 points/1 Click)</span><span class="price-tag">15,000 ks</span></div>
+                <div style="font-size: 11px; color: #888; margin-top: 10px;">
+                    * Key များဝယ်ယူရန် Admin telegram account ကို 
+                    <a href="https://t.me/BOTB2010" target="_blank" style="color: #00c3ff; text-decoration: none; font-weight: bold;">@BOTB2010</a> 
+                    ကို ဆက်သွယ်ပါ
+                </div>
+            </div>
+            <p style="font-size: 14px; color: #aaa; margin-bottom: 20px;">ဝယ်ယူရရှိထားသော Key ကို အောက်တွင် ထည့်သွင်းပါ</p>
+            <div class="input-group"><input type="text" id="input-key" placeholder="Enter_Level_Key_Here"></div>
+            <button class="signup-btn" id="activate-key-btn">အတည်ပြုမည်</button>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showPage('game-page', this)">🎮<br>အိမ်သို့</div>
+            <div class="nav-item" onclick="showPage('key-page', this)">🔑<br>Level တိုးရန်</div>
+            <div class="nav-item" onclick="showPage('withdraw-page', this)">💰<br>ငွေထုတ်ရန်</div>
+            <div class="nav-item" onclick="showPage('order-page', this)">📋<br>စာရင်််း</div>
+            <div class="nav-item" onclick="showPage('msg-page', this)">📢<br>သတိပေးစာ</div>
+        </nav>
+    </div>
+
+    <div id="admin-panel" class="hidden">
+        <button class="admin-logout-btn" onclick="location.reload()">🚪 LOGOUT</button>
+        <h2 style="color: #00c3ff; padding: 20px 0;">Admin Dashboard</h2>
+        
+        <div id="admin-orders-page" class="page-section active">
+            <div class="admin-total-stats">
+                <div style="color: #888; font-size: 13px; text-transform: uppercase;">Total User Points In System</div>
+                <div style="color: #00ff00; font-size: 24px; font-weight: bold; margin-top: 5px;" id="admin-total-system-points">0</div>
+            </div>
+            <div id="admin-order-list"></div>
+        </div>
+        
+        <div id="admin-users-page" class="page-section">
+            <h3>Registered Users</h3>
+            <div id="admin-user-list"></div>
+        </div>
+        
+        <div id="admin-key-gen-page" class="page-section">
+            <h3>Generate Keys</h3>
+            <div style="display: flex; gap: 5px; margin-bottom: 20px; justify-content: center;">
+                <button class="gen-btn" onclick="generateKey(1)" style="background: #00c3ff;">Gen LV 1</button>
+                <button class="gen-btn" onclick="generateKey(2)" style="background: #ffb400;">Gen LV 2</button>
+                <button class="gen-btn" onclick="generateKey(3)" style="background: #ff007f;">Gen LV 3</button>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="key-table">
+                    <thead>
+                        <tr>
+                            <th>Key Code</th>
+                            <th>LV</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="generated-keys-list-table">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="admin-settings-page" class="page-section">
+            <h3>Admin Settings</h3>
+            <div class="settings-box">
+                <p style="color: #888; font-size: 12px; margin-bottom: 15px;">Admin Login အချက်အလက်များကို ဤနေရာတွင် ပြောင်းလဲနိုင်သည်</p>
+                <div class="input-group"><input type="text" id="new-admin-user" placeholder="New Admin Username"></div>
+                <div class="input-group"><input type="text" id="new-admin-pass" placeholder="New Admin Password"></div>
+                <button class="login-btn" onclick="updateAdminCredentials()" style="background: #ffb400;">အချက်အလက်များကို သိမ်းဆည်းမည်</button>
+            </div>
+        </div>
+        
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showAdminPage('admin-orders-page', this)">💰 Requests</div>
+            <div class="nav-item" onclick="showAdminPage('admin-key-gen-page', this)">🔑 Keys</div>
+            <div class="nav-item" onclick="showAdminPage('admin-users-page', this)">👤 Users</div>
+            <div class="nav-item" onclick="showAdminPage('admin-settings-page', this)">⚙️ Admin</div>
+        </nav>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getDatabase, ref, set, get, update, onValue, child, push, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+        const firebaseConfig = {
+            databaseURL: "https://mgzandiamondsshop-default-rtdb.firebaseio.com/",
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const BOT_TOKEN = '7858270766:AAETCC1W6mIneY7-lhcrDvaNdcwaoRHcfEE';
+        const CHAT_ID = '7592705124';
+        
+        let money = 0;
+        let currentUser = "";
+        let currentLevel = 0;
+        let expirationTime = null; 
+        let banExpiration = null;
+        let clickValues = { 0: 1, 1: 10, 2: 30, 3: 50 };
+
+        // Global variable for admin credentials
+        let adminUser = "mgzan";
+        let adminPass = "mgzan";
+
+        // Payment Selection Logic
+        window.setPaymentMethod = (method) => {
+            document.getElementById('pay-name').value = method;
+            document.querySelectorAll('.pay-choice-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`btn-${method.toLowerCase()}`).classList.add('active');
+        };
+
+        // Listen for admin settings changes
+        onValue(ref(db, 'admin_settings'), (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                adminUser = data.username || "mgzan";
+                adminPass = data.password || "mgzan";
+            }
+        });
+
+        window.updateAdminCredentials = async () => {
+            const newUser = document.getElementById('new-admin-user').value.trim();
+            const newPass = document.getElementById('new-admin-pass').value.trim();
+            
+            if(!newUser || !newPass) return alert("Username နှင့် Password အားလုံးဖြည့်ပါ။");
+            
+            if(confirm("Admin အချက်အလက်များကို ပြောင်းလဲမှာ သေချာပါသလား?")) {
+                await set(ref(db, 'admin_settings'), {
+                    username: newUser,
+                    password: newPass
+                });
+                alert("ပြောင်းလဲမှု အောင်မြင်ပါသည်။ နောက်တစ်ကြိမ် Login တွင် အသစ်ကို သုံးရပါမည်။");
+                location.reload();
+            }
+        };
+
+        const formatDate = (ts) => {
+            const d = new Date(ts);
+            return d.toLocaleString();
+        };
+
+        window.toggleForm = () => {
+            document.getElementById('login-form').classList.toggle('hidden');
+            document.getElementById('register-form').classList.toggle('hidden');
+        };
+
+        window.showPage = (pageId, element) => {
+            document.querySelectorAll('#main-website .page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#main-website .nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        };
+
+        window.showAdminPage = (pageId, element) => {
+            document.querySelectorAll('#admin-panel .page-section').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('#admin-panel .nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            element.classList.add('active');
+        };
+
+        document.getElementById('r-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const user = document.getElementById('reg-user').value.trim();
+            const pass = document.getElementById('reg-pass').value;
+            const phone = document.getElementById('reg-phone').value.trim();
+            if (pass !== document.getElementById('reg-confirm').value) return alert("Password မတူပါ");
+
+            const snapshotUser = await get(child(ref(db), `users/${user}`));
+            if (snapshotUser.exists()) return alert("User ရှိပြီးသားဖြစ်နေသည်");
+
+            const snapshotAll = await get(child(ref(db), `users`));
+            const allUsers = snapshotAll.val() || {};
+            const phoneExists = Object.values(allUsers).some(u => u.phone === phone);
+            if(phoneExists) return alert("ဤဖုန်းနံပါတ်ဖြင့် အကောင့်ဖွင့်ပြီးသားဖြစ်နေသည်");
+
+            await set(ref(db, `users/${user}`), {
+                password: pass,
+                phone: phone,
+                balance: 0,
+                level: 0,
+                expire: null,
+                banExpire: null,
+                msg: "",
+                joinedAt: Date.now() // အစဉ်လိုက်စီရန် အချိန်မှတ်လိုက်သည်
+            });
+            alert("Success! Please Login.");
+            window.toggleForm();
+        };
+
+        document.getElementById('l-form').onsubmit = async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('login-user').value.trim();
+            const p = document.getElementById('login-pass').value;
+
+            if (u === adminUser && p === adminPass) {
+                document.getElementById('auth-section').classList.add('hidden');
+                document.getElementById('admin-panel').classList.remove('hidden');
+                setupAdminListeners();
+            } else {
+                const snapshot = await get(child(ref(db), `users/${u}`));
+                if (snapshot.exists() && snapshot.val().password === p) {
+                    currentUser = u;
+                    document.getElementById('current-user-display-name').innerText = currentUser;
+                    document.getElementById('auth-section').classList.add('hidden');
+                    document.getElementById('main-website').classList.remove('hidden');
+                    setupUserListeners();
+                } else { alert("Error!"); }
+            }
+        };
+
+        function setupUserListeners() {
+            onValue(ref(db, `users/${currentUser}`), (snapshot) => {
+                const data = snapshot.val();
+                if(data) {
+                    money = data.balance || 0;
+                    currentLevel = data.level || 0;
+                    expirationTime = data.expire;
+                    banExpiration = data.banExpire;
+                    
+                    const msgArea = document.getElementById('admin-msg-content');
+                    if(data.msg) {
+                        msgArea.innerHTML = `<div class="admin-msg-box">📢 Admin စာတို- <br><br> ${data.msg}</div>`;
+                    } else {
+                        msgArea.innerHTML = `<p style="color: #666; margin-top: 50px;">သတိပေးချက် မရှိသေးပါ။</p>`;
+                    }
+                    
+                    updateUserStats();
+                }
+            });
+
+            onValue(ref(db, `orders`), (snapshot) => {
+                const list = document.getElementById('order-list');
+                const allOrders = snapshot.val() || {};
+                const myOrders = Object.values(allOrders).filter(o => o.user === currentUser).reverse();
+                list.innerHTML = myOrders.length ? myOrders.map(o => `
+                    <div class="order-card ${o.status==='Success'?'status-completed':''}">
+                        <small style="color:#888;">Time: ${formatDate(o.timestamp)}</small><br>
+                        <b>Points: ${o.amount.toLocaleString()}</b>
+                        <span class="status-badge ${o.status==='Success'?'status-success':'status-pending'}">${o.status}</span><br>
+                        <b style="color: #ffb400;">Cash: ${o.mmk.toLocaleString()} ks</b><br>
+                        <small>${o.method} - ${o.number}</small>
+                    </div>
+                `).join('') : '<p style="color:#666">No orders yet.</p>';
+            });
+        }
+
+        function setupAdminListeners() {
+            onValue(ref(db, 'orders'), (snapshot) => {
+                const adminList = document.getElementById('admin-order-list');
+                const allOrders = snapshot.val() || {};
+                const keys = Object.keys(allOrders);
+                
+                if(keys.length === 0) {
+                    adminList.innerHTML = '<p style="color:#666; margin-top:20px;">ငွေထုတ်မည့်သူ မရှိသေးပါ။</p>';
+                    return;
+                }
+
+                adminList.innerHTML = keys.reverse().map(key => {
+                    const o = allOrders[key];
+                    const isDone = o.status === 'Success';
+                    return `
+                    <div class="admin-card ${isDone ? 'status-completed' : ''}">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+                            <div>
+                                <small style="color:#888;">Time: ${formatDate(o.timestamp)}</small><br>
+                                <b>User: ${o.user}</b> <br>
+                                Points: ${o.amount.toLocaleString()} | <b style="color:#00ff00;">Cash: ${o.mmk.toLocaleString()} ks</b><br>
+                                <small>Method: ${o.method} | No: ${o.number}</small>
+                            </div>
+                            <span class="status-badge ${isDone ? 'status-success' : 'status-pending'}">${o.status}</span>
+                        </div>
+                        <div style="margin-top:10px;">
+                            ${!isDone ? `<button class="approve-btn" onclick="approveOrder('${key}')">Approve (Done)</button>` : '<b style="color:#00ff00; font-size:12px;">Payment Completed ✅</b>'}
+                            <button class="delete-btn" onclick="deleteOrder('${key}')" style="background:#444;">🗑 Clear</button>
+                        </div>
+                    </div>`;
+                }).join('');
+            });
+
+            onValue(ref(db, 'users'), (snapshot) => {
+                const adminUserList = document.getElementById('admin-user-list');
+                const totalPointsDisplay = document.getElementById('admin-total-system-points'); 
+                const allUsers = snapshot.val() || {};
+                
+                let totalSystemPoints = 0; 
+
+                // joinedAt အချိန်အလိုက် အစဉ်လိုက်စီသည် (အရင်ဖွင့်သူက နံပါတ် ၁)
+                const sortedUserNames = Object.keys(allUsers).sort((a, b) => {
+                    return (allUsers[a].joinedAt || 0) - (allUsers[b].joinedAt || 0);
+                });
+
+                adminUserList.innerHTML = sortedUserNames.map((uName, index) => {
+                    const u = allUsers[uName];
+                    const userBalance = u.balance || 0;
+                    const isBanned = u.banExpire && u.banExpire > Date.now();
+                    const joinedInfo = u.joinedAt ? formatDate(u.joinedAt) : "N/A";
+                    
+                    totalSystemPoints += userBalance;
+
+                    return `
+                    <div class="admin-card" style="${isBanned ? 'border-left-color: #ff0000; opacity: 0.8;' : ''}">
+                        <div style="background:#00c3ff; color:black; display:inline-block; padding:2px 8px; border-radius:4px; font-weight:bold; margin-bottom:5px;">#${index + 1}</div>
+                        <br>
+                        <b>👤 ${uName}</b> [LV ${u.level || 0}] ${isBanned ? '<span style="color:red; font-size:10px;">(BANNED)</span>' : ''}<br>
+                        <small style="color:#888;">Joined: ${joinedInfo}</small><br>
+                        <span style="color: #ff007f; font-size: 13px;">🔑 Pass: ${u.password}</span> | 📱 ${u.phone || 'N/A'}<br>
+                        Points: <span style="color:#00c3ff">${userBalance.toLocaleString()}</span><br>
+                        <div style="margin-top: 10px; display:flex; flex-wrap:wrap; gap:5px;">
+                            <button class="approve-btn" onclick="approveAllOrdersForUser('${uName}')" style="margin:0; font-size:10px; background:#00ff00; color:black;">✅ Success (All)</button>
+                            <button class="send-key-btn" onclick="sendAdminMsg('${uName}')" style="margin:0; font-size:10px; background:#ffb400;">📢 သတိပေးချက်ပို့မည်</button>
+                            ${isBanned ? 
+                                `<button class="unban-btn" onclick="unbanUser('${uName}')">✅ UNBAN</button>` : 
+                                `<button class="ban-btn" onclick="banUser('${uName}')">🚫 BAN</button>`
+                            }
+                            <button class="send-key-btn" onclick="directSendKey('${uName}')" style="margin:0; font-size:10px;">⚡ Quick Level Up</button>
+                            <button class="delete-btn" onclick="deleteUser('${uName}')" style="font-size:10px; margin-left:0;">🗑 Delete</button>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                if(totalPointsDisplay) {
+                    totalPointsDisplay.innerText = totalSystemPoints.toLocaleString();
+                }
+            });
+
+            onValue(ref(db, 'keys'), (snapshot) => {
+                const adminKeyTableBody = document.getElementById('generated-keys-list-table');
+                const allKeys = snapshot.val() || {};
+                const sortedKeys = Object.keys(allKeys).reverse();
+                
+                adminKeyTableBody.innerHTML = sortedKeys.map(keyId => {
+                    const k = allKeys[keyId];
+                    return `
+                    <tr>
+                        <td class="${k.used ? 'used-key' : ''}">${k.key}</td>
+                        <td>${k.level}</td>
+                        <td style="color: ${k.used ? '#ff0000' : '#00ff00'}">${k.used ? 'Used' : 'Live'}</td>
+                        <td style="display: flex; justify-content: center; align-items: center; gap: 5px;">
+                            ${!k.used ? `<button class="copy-btn" onclick="copyKeyText('${k.key}')">Copy</button>` : ''}
+                            <button class="delete-btn" onclick="deleteKey('${keyId}')" style="padding: 2px 5px; font-size: 10px; margin: 0;">Del</button>
+                        </td>
+                    </tr>`;
+                }).join('');
+            });
+        }
+
+        window.copyKeyText = (text) => {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Key ကို Copy ယူလိုက်ပါပြီ: " + text);
+            }).catch(err => {
+                alert("Copy ကူးယူ၍မရပါ");
+            });
+        };
+
+        window.banUser = async (uName) => {
+            const days = prompt(`${uName} ကို ဘယ်နှရက် Ban မလဲ? (1 သို့မဟုတ် 2 ဟုရိုက်ပါ)`);
+            if(!days) return;
+            
+            let banTime = 0;
+            if(days == "1") banTime = Date.now() + (24 * 60 * 60 * 1000);
+            else if(days == "2") banTime = Date.now() + (48 * 60 * 60 * 1000);
+            else return alert("1 သို့မဟုတ် 2 သာ ရိုက်ထည့်ပါ");
+
+            await update(ref(db, `users/${uName}`), { banExpire: banTime });
+            alert(`${days} ရက် Ban လိုက်ပါပြီ`);
+        };
+
+        window.unbanUser = async (uName) => {
+            if(confirm(`${uName} ကို Ban ဖြည်ပေးမှာ သေချာပါသလား?`)) {
+                await update(ref(db, `users/${uName}`), { banExpire: null });
+                alert("Ban ဖြည်ပြီးပါပြီ");
+            }
+        };
+
+        window.sendAdminMsg = async (uName) => {
+            const msg = prompt(`${uName} ဆီသို့ ပေးပို့လိုသော စာသားကို ရိုက်ပါ (စာဖျက်ရန် အလွတ်ထားပါ):`);
+            if(msg !== null) {
+                await update(ref(db, `users/${uName}`), { msg: msg });
+                alert("Message updated!");
+            }
+        };
+
+        window.approveAllOrdersForUser = async (uName) => {
+            if(confirm(`${uName} ၏ Pending ဖြစ်နေသော ငွေထုတ်စာရင်း အားလုံးကို အောင်မြင်ပါသည် ဟု ပြောင်းမလား?`)) {
+                const snapshot = await get(ref(db, 'orders'));
+                const allOrders = snapshot.val() || {};
+                let count = 0;
+                
+                Object.keys(allOrders).forEach(orderKey => {
+                    if(allOrders[orderKey].user === uName && allOrders[orderKey].status === 'Pending') {
+                        update(ref(db, `orders/${orderKey}`), { status: "Success" });
+                        count++;
+                    }
+                });
+                
+                if(count > 0) alert(`Success: ${count} orders updated.`);
+                else alert("Pending orders not found.");
+            }
+        };
+
+        window.approveOrder = (key) => {
+            if(confirm("ဤ Order ကို အောင်မြင်ကြောင်း သတ်မှတ်မလား?")) {
+                update(ref(db, `orders/${key}`), { status: "Success" });
+            }
+        };
+
+        window.deleteOrder = (key) => {
+            if(confirm("ဤ Order စာရင်းကို ဖျက်မလား?")) {
+                remove(ref(db, `orders/${key}`));
+            }
+        };
+
+        window.deleteUser = (uName) => {
+            if(confirm(`Are you sure you want to delete ${uName}?`)) {
+                remove(ref(db, `users/${uName}`));
+            }
+        };
+
+        window.deleteKey = (keyId) => {
+            if(confirm("ဤ Key ကို ဖျက်ထုတ်မလား?")) {
+                remove(ref(db, `keys/${keyId}`));
+            }
+        };
+
+        window.generateKey = (lv) => {
+            const adminPassInput = prompt("Admin Pin ရိုက်ပါ:");
+            if (adminPassInput === adminPass) {
+                const randomStr = Math.random().toString(36).substring(2, 10).toUpperCase();
+                const newKey = `GB-${lv}-${randomStr}`;
+                push(ref(db, 'keys'), { key: newKey, level: lv, used: false, usedBy: "" });
+            } else {
+                alert("Admin Passcode မှားယွင်းနေပါသည်။");
+            }
+        };
+
+        window.directSendKey = (userName) => {
+            const lv = prompt("Upgrade to level? (1, 2, or 3)");
+            if (lv == 1 || lv == 2 || lv == 3) {
+                update(ref(db, `users/${userName}`), {
+                    level: parseInt(lv),
+                    expire: new Date().getTime() + (24 * 60 * 60 * 1000)
+                });
+                alert(`${userName} level up success.`);
+            }
+        };
+
+        document.getElementById('circle-btn').onclick = (event) => {
+            if(banExpiration && banExpiration > Date.now()) {
+                return; 
+            }
+            
+            const addVal = clickValues[currentLevel];
+            update(ref(db, `users/${currentUser}`), { balance: money + addVal });
+            
+            const clickArea = document.getElementById('click-area');
+            const floatingNum = document.createElement('div');
+            floatingNum.className = 'floating-number';
+            floatingNum.innerText = `+${addVal}`;
+            const rect = event.target.getBoundingClientRect();
+            floatingNum.style.left = `${event.clientX - rect.left}px`;
+            floatingNum.style.top = `${event.clientY - rect.top}px`;
+            clickArea.appendChild(floatingNum);
+            setTimeout(() => floatingNum.remove(), 800);
+        };
+
+        function updateUserStats() {
+            document.getElementById('money-count').innerText = money.toLocaleString();
+            document.getElementById('user-level').innerText = `LV ${currentLevel}`;
+            document.getElementById('click-info').innerText = `1ခါနှိပ်တိုင်း ${clickValues[currentLevel]} Point${clickValues[currentLevel]>1?'s':''} ရပါမည်`;
+            
+            const isBanned = banExpiration && banExpiration > Date.now();
+            document.getElementById('circle-btn').style.opacity = isBanned ? "0.3" : "1";
+            document.getElementById('circle-btn').style.cursor = isBanned ? "not-allowed" : "pointer";
+            document.getElementById('withdraw-btn').disabled = isBanned;
+            document.getElementById('withdraw-btn').style.opacity = isBanned ? "0.5" : "1";
+            document.getElementById('ban-msg-game').style.display = isBanned ? "block" : "none";
+            document.getElementById('ban-msg-withdraw').style.display = isBanned ? "block" : "none";
+        }
+
+        document.getElementById('withdraw-btn').onclick = async () => {
+            if(banExpiration && banExpiration > Date.now()) {
+                return alert("သင်၏အကောင့်သည် Ban ခံထားရသဖြင့် ငွေထုတ်ယူ၍မရပါ။");
+            }
+            
+            const name = document.getElementById('pay-name').value.trim();
+            const num = document.getElementById('pay-number').value.trim();
+            const amt = parseInt(document.getElementById('withdraw-amount').value);
+
+            if (!name) return alert("Payment Method (Kpay or Wave) ကို ရွေးချယ်ပေးပါ");
+            if (!num || isNaN(amt) || amt < 100000) return alert("မှန်ကန်စွာ ဖြည့်စွက်ပါ (အနည်းဆုံး 100,000)");
+            if (money < amt) return alert("Points မလုံလောက်ပါ");
+
+            const mmkAmount = amt / 10;
+            const now = Date.now();
+            await update(ref(db, `users/${currentUser}`), { balance: money - amt });
+
+            push(ref(db, 'orders'), {
+                user: currentUser,
+                amount: amt,
+                mmk: mmkAmount,
+                method: name,
+                number: num,
+                status: 'Pending',
+                timestamp: now
+            });
+
+            fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(`💰 Withdrawal Alert\n\nUser: ${currentUser}\nTime: ${formatDate(now)}\nPoints: ${amt.toLocaleString()}\nCash: ${mmkAmount.toLocaleString()} ks\nMethod: ${name}\nNumber: ${num}`)}`);
+            alert("ငွေထုတ်ယူမှု တောင်းဆိုပြီးပါပြီ။");
+            
+            // Reset fields
+            document.getElementById('pay-name').value = "";
+            document.querySelectorAll('.pay-choice-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById('pay-number').value = "";
+            document.getElementById('withdraw-amount').value = "";
+        };
+
+        document.getElementById('activate-key-btn').onclick = async () => {
+            const inputKey = document.getElementById('input-key').value.trim();
+            if(!inputKey) return;
+            const snapshot = await get(ref(db, 'keys'));
+            const allKeys = snapshot.val() || {};
+            let foundKey = Object.keys(allKeys).find(kId => allKeys[kId].key === inputKey && !allKeys[kId].used);
+            
+            if (foundKey) {
+                const kData = allKeys[foundKey];
+                await update(ref(db, `keys/${foundKey}`), { used: true, usedBy: currentUser });
+                await update(ref(db, `users/${currentUser}`), {
+                    level: kData.level,
+                    expire: new Date().getTime() + (24 * 60 * 60 * 1000)
+                });
+                alert("Level Upgrade အောင်မြင်ပါသည်!");
+                document.getElementById('input-key').value = "";
+            } else {
+                alert("Key မှားယွင်းနေပါသည်");
+            }
+        };
+
+        setInterval(() => {
+            const now = Date.now();
+            
+            if (expirationTime) {
+                const distance = expirationTime - now;
+                if (distance < 0) {
+                    expirationTime = null;
+                    update(ref(db, `users/${currentUser}`), { level: 0, expire: null });
+                } else {
+                    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((distance % (1000 * 60)) / 1000);
+                    document.getElementById('key-timer').innerText = `⏳ ${h}h ${m}m ${s}s`;
+                }
+            } else {
+                document.getElementById('key-timer').innerText = "";
+            }
+
+            if (banExpiration && banExpiration > now) {
+                const distance = banExpiration - now;
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+                document.getElementById('ban-timer').innerText = `🚫 Banned: ${h}h ${m}m ${s}s`;
+            } else {
+                document.getElementById('ban-timer').innerText = "";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
+
